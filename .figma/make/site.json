@@ -1,0 +1,10 @@
+{
+  "description": "Streamline task management and enhance productivity for teams by providing a user-friendly platform to assign, track, and complete tasks efficiently.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
