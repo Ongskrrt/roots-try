@@ -30,7 +30,6 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(dirname),
   },
-  output: 'standalone',
   images: {
     unoptimized: true,
   },
