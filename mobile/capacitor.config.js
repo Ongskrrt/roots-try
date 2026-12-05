@@ -1,9 +1,7 @@
-import type { CapacitorConfig } from '@capacitor/cli'
-
 const url = process.env.APP_URL
 if (!url) throw new Error('Set APP_URL to the deployed https:// address of the Roots server.')
 
-const config: CapacitorConfig = {
+module.exports = {
   appId: 'com.roots.learning',
   appName: 'Roots',
   webDir: 'www',
@@ -13,5 +11,3 @@ const config: CapacitorConfig = {
     allowNavigation: [new URL(url).host],
   },
 }
-
-export default config
