@@ -2,7 +2,8 @@ import type { CollectionConfig } from 'payload'
 import { revalidateTag } from 'next/cache'
 import { staff } from './Users'
 
-const invalidate = () => { revalidateTag('learning-tree', { expire: 0 }) }
+// revalidateTag only works inside a Next.js request; scripts (e.g. `pnpm seed`) have no such context.
+const invalidate = () => { try { revalidateTag('learning-tree', { expire: 0 }) } catch {} }
 const relationID = (value: unknown): string | number | null =>
   typeof value === 'object' && value !== null && 'id' in value
     ? relationID(value.id) : typeof value === 'string' || typeof value === 'number' ? value : null

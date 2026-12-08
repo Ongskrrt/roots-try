@@ -13,6 +13,7 @@
     "payload": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload",
     "migrate": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload migrate",
     "migrate:create": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload migrate:create",
+    "seed": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload run src/seed/index.ts",
     "start:prod": "pnpm migrate && pnpm start"
   },
   "dependencies": {

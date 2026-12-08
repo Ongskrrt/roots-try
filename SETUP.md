@@ -23,6 +23,12 @@ git add -A && git commit -m "Standalone Payload + migrations" && git push
 ```
 Committing the new `pnpm-lock.yaml` and `src/migrations/` is required.
 
+## 2b. Load the demo content (optional)
+```
+pnpm seed
+```
+Inserts the "Programming Fundamentals" pack (1 root, 1 topic, 2 subtopics, 8 lessons), all Published. Safe to re-run: it updates existing nodes instead of duplicating them. Needs `DATABASE_URL` and `PAYLOAD_SECRET` set, and the database migrated (`pnpm migrate`). On Railway, run it from the service shell or locally against the Railway `DATABASE_URL`.
+
 ## 3. Deploy the server (Railway suggested)
 - New project, Deploy from GitHub repo, then add a PostgreSQL database.
 - Variables: `DATABASE_URL` (reference the Postgres one), `PAYLOAD_SECRET` (any long random string), `NEXT_PUBLIC_SITE_URL` (the public https URL Railway gives you).

@@ -4,6 +4,8 @@ import { staff } from './Users'
 
 import { createFolderField, createTagField } from 'payload'
 
+const invalidate = () => { try { revalidateTag('learning-tree', { expire: 0 }) } catch {} }
+
 export const Media: CollectionConfig = {
   slug: 'media',
   access: {
@@ -13,8 +15,8 @@ export const Media: CollectionConfig = {
     delete: staff,
   },
   hooks: {
-    afterChange: [({ doc }) => { revalidateTag('learning-tree', { expire: 0 }); return doc }],
-    afterDelete: [({ doc }) => { revalidateTag('learning-tree', { expire: 0 }); return doc }],
+    afterChange: [({ doc }) => { invalidate(); return doc }],
+    afterDelete: [({ doc }) => { invalidate(); return doc }],
   },
   fields: [
     {
